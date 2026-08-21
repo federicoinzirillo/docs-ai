@@ -119,7 +119,7 @@ Il filo comune: la sicurezza agentica non è solo "cosa fa il modello con l'inpu
 
 ## Per approfondire
 
-- **OWASP LLM Top 10 (v2025)** — in particolare LLM06:2025 (Excessive Agency, articolata nelle tre cause: eccesso di funzionalità, di permessi, di autonomia) e LLM02:2025 (Sensitive Information Disclosure, promossa al #2).
+- **OWASP LLM Top 10 (edizione 2026)** — in particolare LLM03:2026 (Excessive Agency, articolata nelle tre cause: eccesso di funzionalità, di permessi, di autonomia) e LLM02:2026 (Sensitive Information Disclosure). L'edizione 2026 ha promosso Excessive Agency dal #6 al #3 sulla base degli incidenti reali: è la conferma esterna della tesi di questa lezione — la superficie d'attacco si è spostata dall'input alla catena di azioni.
 - **"Compromised Agents: Attacking and Defending LLM Agent Systems"** — cerca il titolo su arXiv.
 - Documentazione di sicurezza di LangGraph, Llama Stack, e dei tool ufficiali di OpenAI / Anthropic sulle policy dei tool.
 

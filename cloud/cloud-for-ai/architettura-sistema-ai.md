@@ -61,7 +61,7 @@ Il **LLM gateway** è il componente che la maggior parte dei tutorial non mostra
 
 Cosa fa:
 
-**Routing multi-modello**: "usa Claude 3.5 Sonnet per le domande complesse, Haiku per le semplici, GPT-4o-mini come fallback se Bedrock è down". Il routing può essere basato su regole (lunghezza del prompt, tipo di task) o dinamico (load, cost per token).
+**Routing multi-modello**: "manda le domande complesse al modello di punta, quelle semplici al modello piccolo, e tieni il modello economico di un secondo provider come fallback se Bedrock è down". Il routing può essere basato su regole (lunghezza del prompt, tipo di task) o dinamico (load, cost per token).
 
 **Fallback automatico**: se Bedrock restituisce un errore 5xx o supera il timeout, il gateway prova automaticamente il secondo provider. Per l'utente è trasparente.
 

@@ -63,15 +63,20 @@ La lista degli obblighi è lunga e richiede coinvolgimento del legal. Ma dal pun
 - **Testing documentato**: non basta che funzioni — devi documentare come hai testato, con quali dataset, quali casi limite hai esplorato.
 - **Data governance**: i dataset di training (se fai fine-tuning) devono essere documentati — provenienza, qualità, bias noti.
 
-**Timeline di applicazione (aggiornata al maggio 2026 — Digital Omnibus on AI):**
+**Timeline di applicazione (aggiornata all'agosto 2026 — Digital Omnibus on AI):**
 - Febbraio 2025: divieti (pratiche vietate) **già in vigore**
 - Agosto 2025: obblighi per GPAI providers **già in vigore**
-- **Dicembre 2026**: deadline ridotta (da 6 a 3 mesi) per le soluzioni di trasparenza sui contenuti generati da AI
+- **2 agosto 2026**: obblighi di **trasparenza dell'art. 50** — dire all'utente che sta parlando con un'AI, marcare i contenuti generati. **Non sono stati rinviati**: si applicano da adesso.
+- **2 dicembre 2026**: scade il periodo di grazia sul sotto-obbligo di **watermarking** per i sistemi già sul mercato prima dell'agosto 2026
 - Agosto 2027: regulatory sandboxes obbligatori in ogni Stato membro (originalmente 2026)
-- **Dicembre 2027**: obblighi per i sistemi ad alto rischio dell'**Annex III** (use-based: HR, credito, scoring educativo, law enforcement) — rinviati di 16 mesi dall'agosto 2026 originale
-- Agosto 2028: obblighi per i sistemi ad alto rischio dell'**Annex I** (product-regulated: dispositivi medici, infrastrutture, equipaggiamento radio) — rinviati di un anno
+- **2 dicembre 2027**: obblighi per i sistemi ad alto rischio dell'**Annex III** (use-based: HR, credito, scoring educativo, law enforcement) — rinviati di 16 mesi dall'agosto 2026 originale
+- **2 agosto 2028**: obblighi per i sistemi ad alto rischio dell'**Annex I** (product-regulated: dispositivi medici, infrastrutture, equipaggiamento radio) — rinviati di un anno
 
-Il rinvio è il risultato dell'accordo Council-Parliament del 7 maggio 2026, il cosiddetto **Digital Omnibus on AI**. La motivazione ufficiale: le standards-setting bodies europee non sono pronte sui requisiti tecnici, e l'industria non ha avuto tempo materiale di adeguare testing, documentazione e third-party assessment. Per chi costruisce ora un sistema potenzialmente high-risk, hai 18 mesi in più di quelli che pensavi. Approvazione formale prevista per giugno 2026, pubblicazione in Gazzetta Ufficiale a luglio.
+Il rinvio è il risultato dell'accordo Council-Parliament del 7 maggio 2026, il cosiddetto **Digital Omnibus on AI**, **entrato in vigore il 27 luglio 2026**. La motivazione ufficiale: le standards-setting bodies europee non sono pronte sui requisiti tecnici, e l'industria non ha avuto tempo materiale di adeguare testing, documentazione e third-party assessment. Per chi costruisce ora un sistema potenzialmente high-risk, hai 18 mesi in più di quelli che pensavi.
+
+**Attenzione a come leggi questo rinvio.** "Rinviato" non vuol dire "niente da fare fino al 2027". Il pezzo che tocca *oggi* chiunque metta un chatbot o un generatore di contenuti davanti a un utente europeo è l'**art. 50**, che non è stato toccato dall'Omnibus ed è operativo dal 2 agosto 2026. Il rinvio riguarda l'apparato pesante dell'alto rischio — documentazione, testing, conformity assessment — non la trasparenza di base. Chi legge i titoli di giornale ("l'Europa rinvia l'AI Act") e conclude di essere a posto, sbaglia proprio sul pezzo che gli si applica.
+
+L'Omnibus ha anche **aggiunto** un divieto: l'art. 5 (pratiche vietate) ora copre esplicitamente la generazione di immagini intime non consensuali (i cosiddetti *nudifiers*) e di materiale pedopornografico. È il promemoria che questi pacchetti non sono solo sconti sulle scadenze.
 
 <span class="badge-stato evoluzione">In evoluzione</span> L'AI Act è in vigore ma l'implementazione pratica continua a muoversi: il Digital Omnibus 2026 è la dimostrazione che le deadline sono *politiche*, non immutabili. Segui le comunicazioni della Commissione EU, dell'AI Office (creato dentro la Commissione) e dell'autorità nazionale (per l'Italia, l'AgID e il Garante per la protezione dei dati personali).
 

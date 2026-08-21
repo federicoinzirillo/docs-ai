@@ -13,7 +13,7 @@ sidebar_position: 7
   <span>~8 min di lettura</span>
 </div>
 
-<p class="lesson-lead">MCP risolve il problema di collegare modelli, tool e dati in modo standardizzato — come fece USB per le periferiche. Non è un framework AI: è un protocollo di trasporto. A maggio 2026 non è più "uno standard emergente": è infrastruttura di settore, donata da Anthropic alla Linux Foundation a dicembre 2025 con OpenAI, Google e Microsoft come co-sponsor.</p>
+<p class="lesson-lead">MCP risolve il problema di collegare modelli, tool e dati in modo standardizzato — come fece USB per le periferiche. Non è un framework AI: è un protocollo di trasporto. Nel 2026 non è più "uno standard emergente": è infrastruttura di settore, con governance neutrale sotto la Linux Foundation.</p>
 
 Nella lezione 1.5 hai visto che gli agenti hanno bisogno di tool — funzioni che il modello può richiedere di eseguire. Il problema pratico che emergeva subito: come colleghi quegli strumenti al modello? Storicamente, ogni framework, ogni provider, ogni azienda inventava il suo protocollo. Risultato: integrazioni fragili, non riusabili, da riscrivere ogni volta che cambiavi modello o framework.
 
@@ -87,11 +87,21 @@ Le regole pratiche: esponi solo i tool necessari (principio del minimo privilegi
 
 ## Lo stato del 2026: da standard emergente a infrastruttura di settore
 
-Tre eventi del 2025-26 hanno cambiato la natura di MCP da "protocollo proposto da Anthropic" a "infrastruttura di settore":
+Quattro eventi del 2025-26 hanno cambiato la natura di MCP da "protocollo proposto da Anthropic" a "infrastruttura di settore":
 
 1. **Dicembre 2025 — Donazione alla Linux Foundation.** Anthropic ha donato la governance del protocollo, con OpenAI, Google e Microsoft come co-sponsor fondatori. Non è più "il protocollo di Anthropic"; è uno standard di proprietà neutrale.
 2. **Adozione cross-vendor.** Ad aprile 2026 il 78% dei team AI enterprise ha almeno un agente MCP in produzione (sondaggi di settore); 67% dei CTO lo dichiara standard di default. Tutti i principali lab e IDE lo supportano nativamente: Claude (native), ChatGPT (aprile 2025), Google Gemini API e Vertex AI Agent Builder (marzo 2026), Cursor, Windsurf, Zed, JetBrains AI Assistant, Vercel AI SDK, OpenAI Agents SDK.
-3. **Roadmap 2026 ufficiale.** Tre fronti principali: *enterprise authentication* (OAuth 2.1 + identity provider enterprise), *multi-agent coordination* (tool calling agent-to-agent via MCP), *registry verificato* con security ratings. La specifica successiva — release candidate al 28 luglio 2026 — introduce stateless protocol core, framework di estensioni, Tasks, MCP Apps, authorization hardening.
+3. **La specifica 2026-07-28 — il core diventa stateless.** È il cambiamento tecnico più profondo dalla nascita del protocollo, e vale la pena capirlo perché tocca chiunque abbia scritto un server MCP.
+
+La versione precedente era **stateful**: client e server aprivano una sessione con un handshake (`initialize` / `initialized`), il server la teneva viva e la identificava con un header `Mcp-Session-Id`. Comodo, ma con un difetto che si sente solo a scala: la sessione vive *dentro* una specifica istanza del server. Metti dieci istanze dietro un load balancer e ogni richiesta deve tornare a quella giusta — sticky session, oppure storage condiviso per lo stato.
+
+La 2026-07-28 elimina il problema alla radice: **ogni richiesta è auto-descrittiva** e può atterrare su qualsiasi istanza dietro un round-robin banale. L'handshake e l'header di sessione sono stati rimossi; il trasporto HTTP+SSE è deprecato. Lo stato che ti serve davvero lo mantieni tu, coniando *handle* espliciti che restituisci come argomenti dei tool — cioè come dati applicativi, non come proprietà del trasporto. È lo stesso passaggio che il web ha fatto anni fa con le sessioni server-side sostituite dai token: sposta lo stato dove è visibile e versionabile.
+
+Insieme sono arrivati: i **Multi Round-Trip Requests** (chiedere una conferma o un parametro all'utente a metà chiamata, senza tenere aperto uno stream bidirezionale), il **routing su header** (`Mcp-Method` e `Mcp-Name`, così un gateway instrada senza parsare il corpo JSON), i risultati di lista **cacheabili** (`ttlMs`, `cacheScope`), l'estensione **Tasks** e l'irrobustimento dell'autorizzazione. Roots, Sampling e Logging sono deprecati con dodici mesi di offramp.
+
+<span class="badge-stato evoluzione">In evoluzione</span> Se hai scritto un server MCP prima dell'estate 2026 e usavi i session id, la migrazione è **breaking**. Gli SDK Tier 1 (TypeScript, Python, Go, C#) coprono buona parte del lavoro, ma il ripensamento di dove tieni lo stato è tuo.
+
+4. **A2A accanto a MCP.** Ad aprile 2026 il protocollo **A2A — Agent-to-Agent** ha raggiunto la 1.0, con Agent Card firmate per l'identità verificabile. Vive sotto lo stesso tetto di MCP: la **Agentic AI Foundation (AAIF)** della Linux Foundation. La divisione dei compiti è netta e conviene tenerla a mente quando progetti un sistema multi-agent (lezione 1.6): **MCP collega un agente ai suoi tool — è il verticale. A2A collega un agente ai suoi pari — è l'orizzontale.** Non sono in competizione, sono due piani dello stesso stack.
 
 Pratica conseguenza per chi costruisce ora: **MCP non è una scommessa**. Investirci tempo non è "guardare al futuro", è seguire dove l'industria è già.
 
@@ -126,12 +136,15 @@ Pratica conseguenza per chi costruisce ora: **MCP non è una scommessa**. Invest
 - **Tool (in MCP)** — un'azione eseguibile che il modello può richiedere; il server la esegue e restituisce il risultato.
 - **Risorsa (in MCP)** — dato leggibile esposto da un server (un file, il risultato di una query, un documento).
 - **Ecosistema MCP** — l'insieme di server MCP già scritti dalla comunità per fonti comuni (GitHub, database, filesystem, ecc.).
+- **Protocollo stateless** — protocollo in cui ogni richiesta contiene tutto ciò che serve a servirla, senza che il server ricordi le precedenti. Permette di distribuire il carico su più istanze senza stato condiviso.
+- **A2A (Agent-to-Agent)** — protocollo per la comunicazione tra agenti pari, complementare a MCP: MCP collega l'agente ai tool, A2A collega l'agente ad altri agenti.
+- **AAIF (Agentic AI Foundation)** — la fondazione della Linux Foundation sotto cui vivono la governance di MCP e A2A.
 
 ---
 
 ## Per approfondire
 
-- **Specifica ufficiale di MCP** — la fonte primaria aggiornata; cerca "Model Context Protocol specification" o vai su modelcontextprotocol.io. La release candidate prevista per il 28 luglio 2026 introduce stateless protocol core, Extensions framework, Tasks, MCP Apps.
+- **Specifica ufficiale di MCP** — la fonte primaria aggiornata: `modelcontextprotocol.io/specification/2026-07-28`. Il blog ufficiale (`blog.modelcontextprotocol.io`) spiega il passaggio a stateless e cosa serve per migrare.
 - **Registry ufficiale dei server MCP** — lista dei server già pronti (9.400+ ad aprile 2026); utile prima di scriverne uno da zero.
 - **MCP roadmap 2026** — pubblicata sul blog ufficiale `blog.modelcontextprotocol.io`; spiega le priorità (enterprise auth, multi-agent, registry verificato).
 

@@ -15,7 +15,7 @@ Il principio è quello del SYLLABUS, sezione "Tenere viva la guida": un campo ch
 - `STANDARD` — è il modo in cui si fanno le cose. Esce dal radar e diventa (o aggiorna) una pagina.
 - `LEGACY` — citato solo per contesto storico. Esce dal radar verso il basso.
 
-Aggiornamento: maggio 2026.
+Aggiornamento: agosto 2026.
 
 ---
 
@@ -30,33 +30,18 @@ Adattamento dei pesi del modello durante l'inference, su pochi esempi, per task 
 ### Confidential computing per LLM inference
 Esecuzione di modelli su enclave hardware (Intel TDX, AMD SEV-SNP, Nvidia Confidential Computing) per garanzia crittografica che il provider non possa vedere i dati. **Quando crei una pagina:** quando i provider major lo offrono come SKU mainstream e i clienti enterprise lo richiedono. Oggi ancora di nicchia (qualche offerta Azure, OCI, GCP, ma piccola).
 
-### Embedding inversion attacks
-Tecniche per ricostruire il testo originale da un embedding. Ricerca attiva nel 2025-26. **Quando crei una pagina:** non una pagina propria, ma probabilmente un aggiornamento alla **4.1** se gli attacchi diventano pratici contro vector store esposti.
-
 ---
 
 ## IN ADOZIONE
 
 ### Computer-use agents / browser agents
-Agenti che operano direttamente su browser e desktop tramite screenshot + click coordinates. GPT-5.4 native computer use (apr 2026), Claude Mythos Preview (top di WebArena), Google Project Mariner. Cambia la natura dei tool nei sistemi agentici. **Quando crei una pagina:** è candidato forte per una nuova lezione 1.x o un'espansione della 1.4. Probabilmente promosso a STANDARD entro fine 2026.
+Agenti che operano direttamente su browser e desktop tramite screenshot + click coordinates. Nel 2025-26 **ogni laboratorio frontier ha rilasciato un agente web o un browser agentico** di produzione. Sui benchmark il salto è netto: WebArena è passata da ~9% (2023) a oltre il 70% (inizio 2026), vicino al punteggio umano, anche se i sistemi in produzione stanno più in basso. Cambia la natura dei tool nei sistemi agentici: il tool non è più una funzione che scrivi tu, è un'interfaccia umana che l'agente guida. **Quando crei una pagina:** ora. È il candidato numero uno a una lezione nuova in Parte 1 — il vincolo non è più la capacità del modello ma l'infrastruttura di deploy e il contenimento dei permessi (aggancio diretto alla 4.2 e a LLM03:2026).
 
 ### Memory layers per agenti
-Architetture separate per "memoria a lungo termine" dell'agente (vector DB + retrieval su storia personale dell'utente, fatti appresi tra sessioni). MemGPT, Letta, le prime primitive native nei framework. **Quando crei una pagina:** se entra come pattern standard nei framework principali. Già menzionato di striscio in **1.2** e **3.4**, andrebbe espanso.
-
-### Multi-agent A2A protocols
-Comunicazione standardizzata agente-agente, non solo client-server. La roadmap MCP 2026 lo mette tra i tre fronti principali (RC spec 28 lug 2026). **Quando crei una pagina:** quando MCP A2A è ratificato e i primi sistemi multi-agent reali lo usano. Aggiornare **1.5**.
-
-### Inference-time reasoning come scelta architetturale
-La distinzione "modello istantaneo" vs "modello che pensa" (Claude extended thinking, GPT-5 Thinking, Gemini deep reasoning) è ora una decisione di design esplicita. **Quando crei una pagina:** già coperta di striscio in **5.3** (triangolo qualità-latenza-costo); merita un blocco dedicato o un'espansione.
+Architetture separate per "memoria a lungo termine" dell'agente (vector DB + retrieval su storia personale dell'utente, fatti appresi tra sessioni). MemGPT, Letta, le prime primitive native nei framework. **Quando crei una pagina:** se entra come pattern standard nei framework principali. Già menzionato di striscio in **1.3**, andrebbe espanso.
 
 ### Sovrane EU / modelli europei
-Mistral, Aleph Alpha, e altri si presentano come alternativa "data residency garantita per design". Rilevante con EU AI Act + Digital Omnibus + crescente pressione politica per AI sovrane. **Quando crei una pagina:** se diventano scelta default per il pubblico EU. Aggiornare **4.3** e **5.1** se sì.
-
-### Vector DB embedded in standard DBs
-pgvector è il caso di studio: il vector store come estensione del DB esistente sta vincendo per progetti piccoli e medi. Altri DB stanno aggiungendo capacità vettoriali (MongoDB, MySQL, SQLite via sqlite-vec). **Quando crei una pagina:** già menzionato in **1.1** e **5.4**. Aggiornare se sostituisce il vector DB dedicato come pattern dominante.
-
-### LanceDB
-Crescita ripida tra i vector DB 2025-26 grazie a serverless + multimodale nativo. **Quando crei una pagina:** se entra nella top 3 di adozione, da aggiungere alla lista in **1.1** e **5.4**.
+Mistral, Aleph Alpha, e altri si presentano come alternativa "data residency garantita per design". Rilevante con EU AI Act + Digital Omnibus + crescente pressione politica per AI sovrane. **Quando crei una pagina:** se diventano scelta default per il pubblico EU. Aggiornare **4.3** e **7.2** se sì.
 
 ---
 
@@ -64,16 +49,20 @@ Crescita ripida tra i vector DB 2025-26 grazie a serverless + multimodale nativo
 
 | Tema | Quando promosso | Dove vive |
 |---|---|---|
-| **MCP — Model Context Protocol** | Dic 2025 (donazione Linux Foundation) | [1.5](./building/mcp.md) |
-| **OWASP LLM Top 10 v2025** | Fine 2024 (pubblicato), 2026 (canonico) | [4.1](./security/prompt-injection.md) |
+| **MCP — Model Context Protocol** | Dic 2025 (donazione Linux Foundation) | [1.7](./building/mcp.md) |
+| **OWASP LLM Top 10 edizione 2026** | Ago 2026 (pubblicata; Excessive Agency al #3) | [4.1](./security/prompt-injection.md) |
 | **EU AI Act + Digital Omnibus** | Mag 2026 (accordo Council-Parliament) | [4.4](./security/eu-ai-act.md) |
-| **Hybrid search (dense + sparse)** | 2024-25 | [1.1](./building/rag.md) |
-| **GraphRAG production-ready** | 2025-26 | [1.1](./building/rag.md) |
-| **GPT Image 2 (rimpiazza DALL-E 3)** | Apr 2026 | [2.4](./multimodal/generazione-immagini.md) |
-| **Whisper large-v3-turbo** | 2024-25 (de facto), 2026 (mainstream) | [2.3](./multimodal/audio.md) |
+| **Hybrid search (dense + sparse)** | 2024-25 | [1.2](./building/retrieval-avanzato.md) |
+| **GraphRAG production-ready** | 2025-26 | [1.2](./building/retrieval-avanzato.md) |
+| **Inference-time reasoning** | Set 2024 (o1), 2026 (categoria propria) | [0.6](./foundations/reasoning-models.md) |
+| **GPT Image 2 (rimpiazza DALL-E 3)** | Apr 2026 | [2.5](./multimodal/generazione-immagini.md) |
+| **Whisper large-v3-turbo** | 2024-25 (de facto), 2026 (mainstream) | [2.4](./multimodal/audio.md) |
 | **Continuous batching + PagedAttention** | 2024 | [6.1](./production/serving.md) |
 | **PromptArmor / PromptGuard / defense-in-depth** | ICLR 2026 + consenso NCSC | [4.1](./security/prompt-injection.md), [4.2](./security/sicurezza-agenti.md) |
-| **Terminal-Bench, OSWorld, τ-Bench** | 2025-26 (eval agentica) | [3.4](./evaluation/valutare-agenti.md) |
+| **Terminal-Bench, OSWorld, τ-Bench** | 2025-26 (eval agentica) | [3.5](./evaluation/valutare-agenti.md) |
+| **MCP stateless (spec 2026-07-28)** | Lug 2026 | [1.7](./building/mcp.md) |
+| **A2A — protocollo agente-agente** | Apr 2026 (v1.0), sotto AAIF con MCP | [1.7](./building/mcp.md), [1.6](./building/agenti-orchestrazione.md) |
+| **Vector DB dentro il DB esistente (pgvector)** | 2026 (default per piccolo e medio) | [1.1](./building/rag.md), [5.4](./system-design/dati.md) |
 
 ---
 
@@ -86,8 +75,10 @@ Crescita ripida tra i vector DB 2025-26 grazie a serverless + multimodale nativo
 | **o-series (o1, o3, o3-pro, o4-mini)** | Consolidati nella famiglia GPT-5 | Inference-time reasoning ora trasversale |
 | **Claude 3 (Opus 3, Sonnet 3.5)** | Sostituiti dalla famiglia Claude 4.x | |
 | **Gemini 1.5 / 2.x** | Sostituiti da Gemini 3.x | Gemini Ultra brand abbandonato |
-| **OWASP LLM Top 10 v1.1 (2023)** | Sostituita dalla v2025 | Rinumerazione + 2 nuove categorie |
-| **EU AI Act timeline pre-Omnibus** | Aug 2026 high-risk → Dec 2027 | Rinvio del 7 mag 2026 |
+| **OWASP LLM Top 10 v1.1 (2023) e 2025** | Sostituite dall'edizione 2026 | La 2026 rinumera, rinomina System Prompt Leakage in Hidden Context Exposure e pesa gli incidenti reali al 25% |
+| **EU AI Act timeline pre-Omnibus** | Aug 2026 high-risk → Dec 2027 | Rinvio in vigore dal 27 lug 2026 |
+| **MCP stateful: handshake `initialize`, `Mcp-Session-Id`, trasporto HTTP+SSE** | Deprecati dalla spec 2026-07-28 | Roots, Sampling e Logging hanno 12 mesi di offramp |
+| **"Reasoning models" come famiglia separata** | Assorbita | Sui flagship il ragionamento è attivo di default e si regola a budget |
 
 ---
 

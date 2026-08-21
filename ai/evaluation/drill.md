@@ -57,7 +57,7 @@ Massimo 5 criteri. Sopra i 6 il giudice perde il filo e i punteggi diventano cor
 **Trade-off da nominare:**
 
 - *Pair-wise vs scoring assoluto*: il pair-wise è più affidabile per confronti A/B (riduce i bias del giudice), lo scoring assoluto è meglio per tracking nel tempo (puoi confrontare oggi con un mese fa). In pratica si usano entrambi.
-- *Costo del giudice*: 200 casi × 5 criteri × 2 versioni × confronto invertito = 4000 chiamate al giudice. Fai il conto del costo prima — un giudice GPT-4 su 4000 casi non è gratis.
+- *Costo del giudice*: 200 casi × 5 criteri × 2 versioni × confronto invertito = 4000 chiamate al giudice. Fai il conto del costo prima — un giudice di fascia alta su 4000 casi non è gratis.
 - *Velocità di rilascio vs robustezza*: la soglia conservativa (es. 55% win + nessun peggioramento) è più sicura ma rilascia meno spesso. Un'azienda che sperimenta molto può accettare soglie meno strette.
 
 **Trappole da evitare:**

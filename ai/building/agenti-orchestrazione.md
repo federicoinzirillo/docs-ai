@@ -76,7 +76,7 @@ Ogni volta che un worker produce un output e lo passa al supervisore, che poi lo
 
 ## Framework: LangGraph e CrewAI
 
-Due framework hanno acquisito trazione (a maggio 2026):
+Due framework hanno acquisito trazione:
 
 **LangGraph** modella il sistema come un grafo orientato: i nodi sono funzioni (o agenti), gli archi sono transizioni, lo stato è un oggetto strutturato che fluisce attraverso il grafo. Il punto di forza è il controllo: puoi specificare esattamente il flusso, gestire cicli, aggiungere condizioni di routing, gestire errori con branch dedicati. È più vicino a codice esplicito che a "magia AI". Il contro: verboso per task semplici.
 
@@ -90,7 +90,7 @@ Nessuno è "il migliore": dipende dal task, dalla preferenza del team e dal live
 
 Una richiesta a un sistema multi-agent non è una chiamata al modello: è una sequenza di chiamate. Supponi un supervisore che pianifica (1 call), tre worker (3 call), e una sintesi finale (1 call): 5 inferenze solo per il caso base, senza iterazioni o retry.
 
-Se il task è complesso e i worker iterano, la conta cresce. Se usi un modello frontier (GPT-4o, Claude 4, Gemini 2.0) per ogni agente, i costi a scala diventano rapidamente proibitivi.
+Se il task è complesso e i worker iterano, la conta cresce. Se usi un modello di punta per ogni agente, i costi a scala diventano rapidamente proibitivi — e dal 2026 il conto è più salato di quanto sembri, perché sui flagship il ragionamento esteso è attivo di default: ogni passo brucia anche i token di pensiero, non solo quelli della risposta.
 
 Le strategie pratiche:
 - Usa il **modello più piccolo possibile** per ogni worker. Un worker che fa solo ricerca in un database non ha bisogno di un modello frontier; un modello small (3-7B parameter, o API economiche) basta.

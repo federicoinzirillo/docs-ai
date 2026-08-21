@@ -43,7 +43,7 @@ Tre proprietà che distinguono un golden dataset utile da una lista di esempi:
 
 ## Il giudice: come funziona meccanicamente
 
-Il giudice è un LLM (di solito uno *forte*, più capace del modello che valuti — GPT-4, Claude Opus, Gemini Pro) a cui passi tre cose: la domanda, la risposta da valutare, e i criteri di valutazione espliciti. Il giudice produce un punteggio per criterio, motivato.
+Il giudice è un LLM (di solito uno *forte*, della fascia di punta e comunque più capace del modello che valuti) a cui passi tre cose: la domanda, la risposta da valutare, e i criteri di valutazione espliciti. Il giudice produce un punteggio per criterio, motivato.
 
 ```mermaid
 flowchart TD

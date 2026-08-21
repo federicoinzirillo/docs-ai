@@ -60,7 +60,7 @@ Quando aggiungi un documento al vector store, un modello di embedding converte o
 | **Metadata filtering** | Puoi filtrare per attributi (data, categoria, fonte) prima della ricerca semantica? |
 | **Hosting** | Cloud-managed (Pinecone, Weaviate Cloud) vs self-hosted (Qdrant, Milvus, pgvector) |
 
-**pgvector** merita menzione separata: è un'estensione di PostgreSQL che aggiunge il tipo vettoriale e la ricerca per similarità. Per dataset < 1 milione di vettori, è spesso la scelta più semplice — non introduce un nuovo sistema da gestire, si usa il database già presente.
+**pgvector** merita menzione separata, perché nel 2026 ha smesso di essere il ripiego dei progetti piccoli ed è diventato la **scelta di default** per la maggior parte dei sistemi RAG. È un'estensione di PostgreSQL che aggiunge il tipo vettoriale e la ricerca per similarità: nessun sistema nuovo da gestire, si usa il database che hai già. La soglia oltre la quale conviene un vector DB dedicato si è spostata parecchio in alto — nell'ordine delle decine di milioni di vettori, non del milione. Prima di aggiungere un servizio al tuo stack, chiediti se il Postgres che stai già pagando non basti: molto spesso basta, e il costo che risparmi non è la licenza, è l'operatività.
 
 ## La pipeline di dati
 

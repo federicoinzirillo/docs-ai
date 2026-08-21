@@ -45,7 +45,7 @@ Con $500/mese e un team di 2 sviluppatori senza K8s, il self-hosted è fuori bud
 
 **Scelta corretta**: AWS Bedrock. I vincoli di privacy ("non escono dalla VPC") si rispettano con i **VPC endpoints per Bedrock** — il traffico non esce su internet pubblico, rimane nella rete AWS.
 
-Modello: **Claude 3 Haiku** come default (veloce, economico, buona qualità per Q&A su testo), **Claude 3.5 Sonnet** come escalation per le query complesse (routing basato su lunghezza o confidence del retrieval).
+Modello: la **fascia piccola** (un Haiku, un Flash) come default — veloce, economica, di qualità più che sufficiente per Q&A su testo — e la **fascia media** (un Sonnet) come escalation per le query complesse, con routing basato su lunghezza o confidence del retrieval. La coppia "piccolo di default, grande su escalation" è il pattern; i nomi dei due modelli li scegli il giorno che deployi.
 
 ### Vector store: pgvector, non OpenSearch
 

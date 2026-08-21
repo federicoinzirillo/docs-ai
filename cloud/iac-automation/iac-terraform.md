@@ -78,7 +78,7 @@ Il state file va salvato **da qualche parte condivisa e sicura** — non sul lap
 
 Il cambio di licenza di Terraform nel 2023 (da MPL-2 a BSL, che limita l'uso commerciale per i competitor di HashiCorp) ha creato un fork e accelerato alternative già esistenti:
 
-**OpenTofu**: il fork open source di Terraform mantenuto dalla Linux Foundation, compatibile al 100% con HCL di Terraform. Se vuoi evitare la BSL, OpenTofu è il sostituto diretto. Il mercato nel 2026 lo sta adottando in modo crescente, specialmente in Europa per ragioni di compliance.
+**OpenTofu**: il fork open source di Terraform (licenza MPL 2.0) mantenuto sotto la Linux Foundation. Nasce nel 2023 come risposta al cambio di licenza di Terraform, e per un po' è stato "Terraform senza la BSL". Nel 2026 non è più solo quello: **ha iniziato a divergere sul piano tecnico**, con funzionalità che Terraform non ha — cifratura nativa dello state, funzioni definite dai provider. I file `.tf` esistenti continuano a funzionare, ma "identici" non è più la parola giusta. Adozione: minoranza solida e in crescita, con migrazioni enterprise di peso (Fidelity ha spostato decine di migliaia di state file), mentre Terraform resta largamente maggioritario.
 
 **Pulumi**: IaC in linguaggi general-purpose (Python, TypeScript, Go). Invece di HCL, scrivi codice reale — con loop, funzioni, test unitari. Vantaggio: un team Python può riusare skills esistenti. Svantaggio: la complessità del linguaggio si porta nell'infra (è facile introdurre side effect e logica implicita che HCL non permetterebbe). Buono quando hai esigenze molto custom.
 
@@ -107,7 +107,7 @@ Ripetere la stessa configurazione per dev, staging, e prod copia-incollando tre 
 | "Terraform rimpiazza il deployment del codice applicativo" | Terraform gestisce l'infrastruttura (VPC, database, Lambda come risorsa cloud). Il codice dell'applicazione si deploya con strumenti separati — Docker push in ECR, `aws lambda update-function-code`, pipeline CI/CD. |
 | "Il file tfstate si può committare in Git" | Il tfstate contiene valori sensibili (password, chiavi) in chiaro. Va nel backend remoto (S3 + cifratura), mai in Git. |
 | "terraform destroy è sempre reversibile" | Dipende dalla risorsa. Un bucket S3 vuoto si ricrea. Un RDS senza snapshot finale perde tutti i dati. `prevent_destroy = true` nelle lifecycle rules è obbligatorio per le risorse critiche. |
-| "OpenTofu è un fork incompatibile" | OpenTofu è compatibile al 100% con HCL di Terraform — i file `.tf` esistenti funzionano senza modifiche. La fork è sulla licenza, non sulla sintassi. |
+| "OpenTofu è un fork incompatibile" | I file `.tf` esistenti funzionano senza modifiche: la migrazione è praticabile. Ma dal 2026 la fork non è più *solo* sulla licenza — OpenTofu ha aggiunto funzionalità proprie, quindi il codice che le usa non torna indietro su Terraform. |
 
 ## Verifica di comprensione
 

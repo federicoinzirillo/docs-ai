@@ -166,7 +166,7 @@ Le lezioni 4.2–4.7 coprono le categorie più importanti una per una. L'obietti
 
 ## Per approfondire
 
-- **AWS Free Tier**: cerca "AWS Free Tier" su `aws.amazon.com` — molti servizi hanno un livello gratuito nei primi 12 mesi. Leggi i limiti prima di usarli in produzione.
+- **AWS Free Tier**: cerca "AWS Free Tier" su `aws.amazon.com`. <span class="badge-stato evoluzione">In evoluzione</span> **Attenzione, la formula è cambiata**: gli account aperti dal luglio 2025 in poi non hanno più i classici dodici mesi di servizi gratuiti, ma un pacchetto di **crediti** (fino a qualche centinaio di dollari) spendibile sui servizi idonei. Cambia il modo di ragionare: prima il rischio era arrivare al tredicesimo mese senza accorgersene, adesso è finire i crediti. In entrambi i casi la difesa è la stessa — il budget alert del punto 1, impostato il primo giorno.
 - **AWS Billing docs**: cerca "AWS Billing and Cost Management" su `docs.aws.amazon.com` — la sezione "Getting started" copre budget, alert e cost explorer.
 - **"AWS IAM best practices"** su `docs.aws.amazon.com/IAM` — la checklist ufficiale: MFA, rotazione chiavi, least privilege.
 

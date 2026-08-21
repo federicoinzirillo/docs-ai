@@ -20,7 +20,7 @@ Leggi una lezione, poi **chiudi la pagina e fai la "Verifica di comprensione" a 
 
 ## Stato delle pagine
 
-> **Parti 0–9 scritte** (56 lezioni). La struttura ordinata con i prerequisiti è in **[SYLLABUS](./SYLLABUS.md)**.
+> **Parti 0–9 scritte** (55 lezioni). La struttura ordinata con i prerequisiti è in **[SYLLABUS](./SYLLABUS.md)**.
 
 ### 0 — Fondamenta
 - [0.1 Cosa significa cloud](./foundations/cosa-significa-cloud.md) — scritta
@@ -99,4 +99,4 @@ Leggi una lezione, poi **chiudi la pagina e fai la "Verifica di comprensione" a 
 
 ## Totale
 
-**56 lezioni** distribuite su 10 parti. **Tutte scritte**. La Parte 9 è opzionale — traccia per chi punta ad AI Cloud Solution Architect. La struttura con i prerequisiti è in [SYLLABUS](./SYLLABUS.md).
+**55 lezioni** distribuite su 10 parti. **Tutte scritte**. La Parte 9 è opzionale — traccia per chi punta ad AI Cloud Solution Architect. La struttura con i prerequisiti è in [SYLLABUS](./SYLLABUS.md).

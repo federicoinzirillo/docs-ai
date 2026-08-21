@@ -55,7 +55,11 @@ Se servi un modello open-weight, non lo carichi con `transformers.pipeline()` e 
 
 **vLLM** <span class="badge-stato stabile">Stabile</span> — il riferimento de facto per il serving di LLM open-weight. Implementa **continuous batching** — invece di aspettare di avere un batch pieno prima di processarlo, processa token in arrivo da richieste diverse nello stesso forward pass del modello. Risultato: throughput drasticamente più alto a parità di GPU. Implementa anche **PagedAttention**, una gestione della KV cache (memoria delle attenzioni) che evita la frammentazione e permette di servire più richieste in parallelo sulla stessa GPU.
 
-**TGI — Text Generation Inference** <span class="badge-stato stabile">Stabile</span> — il motore di Hugging Face. Stesso concetto, alternativa pratica a vLLM. Spesso si sceglie l'uno o l'altro per integrazione con l'ecosistema (HuggingFace Inference Endpoints usa TGI).
+**SGLang** <span class="badge-stato stabile">Stabile</span> — l'alternativa che nel 2025-26 si è affiancata a vLLM come scelta seria, non come curiosità. Stessi fondamentali (continuous batching, KV cache paginata), ma con **RadixAttention**: riuso aggressivo dei prefissi comuni tra richieste. È il motivo per cui rende meglio proprio dove i prefissi si ripetono — agenti, RAG, chat multi-turno — cioè i carichi che probabilmente hai tu.
+
+**TensorRT-LLM** <span class="badge-stato stabile">Stabile</span> — il motore di NVIDIA. Compila il modello in un engine ottimizzato per una GPU specifica: le prestazioni migliori sull'hardware NVIDIA recente, al prezzo di un passo di compilazione e del lock-in su NVIDIA. vLLM e SGLang girano anche su AMD, Intel e TPU; questo no, per progetto.
+
+> **Nota di aggiornamento** — Fino al 2025 il confronto standard era "vLLM o TGI (*Text Generation Inference*, il motore di Hugging Face)". TGI esiste ancora ed è dietro agli Inference Endpoints di Hugging Face, ma il terzetto di cui si discute oggi è vLLM / SGLang / TensorRT-LLM. È un buon esempio di quanto in fretta si muove questo strato: il *concetto* (continuous batching, KV cache paginata) è del 2023 e regge; i nomi dei motori sono durati due anni.
 
 **TensorRT-LLM** <span class="badge-stato stabile">Stabile</span> — di NVIDIA, ottimizzato per le loro GPU. Massimo throughput, ma più complesso da configurare. Si usa quando si vuole spremere ogni ultimo token al secondo dall'hardware.
 
@@ -111,7 +115,7 @@ Lo streaming dei token (Server-Sent Events tipicamente) non è solo "fa più bel
 
 Dura: il **gateway come pattern**, il **continuous batching**, la **separazione TTFT/latenza totale**.
 
-Evita di affezionarti a motori di inferenza specifici come fossero permanenti. Lo spazio si muove velocemente — vLLM è oggi il riferimento, ma SGLang sta guadagnando terreno e TensorRT-LLM continua a evolversi. Il pattern (motore ottimizzato + gateway + autoscaling con warm pool) è stabile; l'implementazione specifica no.
+Evita di affezionarti a motori di inferenza specifici come fossero permanenti. Lo spazio si muove velocemente — vLLM resta il riferimento più diffuso, SGLang ha preso posto stabile accanto a lui, TensorRT-LLM domina sull'hardware NVIDIA recente, e i tre hanno ormai le stesse feature di base: la scelta è architetturale (su che hardware giri, che forma hanno i tuoi prompt), non una gara a chi ha più caselle spuntate. Il pattern (motore ottimizzato + gateway + autoscaling con warm pool) è stabile; l'implementazione specifica no.
 
 ---
 
@@ -133,7 +137,8 @@ Evita di affezionarti a motori di inferenza specifici come fossero permanenti. L
 - **Continuous batching** — tecnica di serving che aggiunge richieste a un batch in corso di generazione, mantenendo la GPU saturata.
 - **KV cache** — memoria delle key e value dell'attention accumulate durante la generazione; cresce con la lunghezza del contesto.
 - **PagedAttention** — gestione paginata della KV cache (vLLM) che riduce la frammentazione e aumenta la concorrenza.
-- **vLLM / TGI / TensorRT-LLM / SGLang** — motori di inferenza ottimizzati per servire LLM open-weight in produzione.
+- **vLLM / SGLang / TensorRT-LLM** — motori di inferenza ottimizzati per servire LLM open-weight in produzione (TGI, di Hugging Face, è il quarto storico).
+- **RadixAttention** — tecnica di SGLang per riusare la KV cache dei prefissi condivisi tra richieste diverse.
 - **TTFT — Time to First Token** — latenza dal momento della richiesta al primo token generato; metrica primaria nello streaming.
 - **Warm pool** — replica del modello sempre caldi, anche idle, per evitare cold start su picchi di traffico.
 - **Spillover** — quando i replica locali sono saturi, dirottamento del traffico su un provider esterno.

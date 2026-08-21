@@ -20,7 +20,7 @@ Hai già incontrato questo frame nella guida AI (parte architettura). Qui lo ved
 
 **AWS Bedrock** è il servizio di API AI managed di AWS. Dà accesso a modelli di Anthropic (Claude), Meta (Llama), Mistral, Amazon (Titan, Nova) e altri tramite un'unica API, senza gestire server, GPU, scaling o aggiornamenti.
 
-Il modello di pricing è **pay-per-token**: paghi solo i token processati, niente costi fissi. Claude 3.5 Sonnet su Bedrock costa ~$3/1M token in input, ~$15/1M token in output (prezzi maggio 2026, soggetti a variazioni). A bassi volumi — prototipazione, uso interno, applicazioni con traffico imprevedibile — è quasi sempre la scelta ottimale.
+Il modello di pricing è **pay-per-token**: paghi solo i token processati, niente costi fissi. Un modello di fascia media su Bedrock sta nell'ordine di ~$3/1M token in input e ~$15/1M in output; la fascia di punta costa qualche volta tanto, quella piccola dieci volte meno. <span class="badge-stato rischio">A rischio</span> I listini si muovono a ogni rilascio: prendi questi numeri come ordini di grandezza e leggi la pagina pricing di Bedrock prima di costruirci un business case. A bassi volumi — prototipazione, uso interno, applicazioni con traffico imprevedibile — è quasi sempre la scelta ottimale.
 
 Bedrock gestisce per te:
 - Scaling automatico (da 0 a migliaia di richieste/secondo)

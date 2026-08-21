@@ -95,8 +95,8 @@ fondazionali (Parti 0-1-3-5) reggono per anni; i tool no.
   train/test, bias nei dati. Non solo vocabolario: serve l'**intuizione meccanica** di cosa il
   fine-tuning *cambia* nel modello (sposta i pesi → cambia comportamento e stile; NON aggiunge
   fatti recuperabili, quello lo fa RAG). Confine netto: abbastanza meccanica da *sentire* la
-  differenza fine-tuning vs RAG (serve a 1.7), non abbastanza da addestrare qualcosa. Senza questo
-  pezzo, la griglia di decisione 1.7 si recita a memoria invece di capirla.
+  differenza fine-tuning vs RAG (serve a 1.10), non abbastanza da addestrare qualcosa. Senza questo
+  pezzo, la griglia di decisione 1.10 si recita a memoria invece di capirla.
 - **0.4 LLM vs ML classico vs altri approcci: quando NON usare la GenAI** ⊳ 0.1, 0.3 — criteri
   di scelta; quando un modello tradizionale, una regola, o nessun modello è la risposta giusta.
 - **0.5 Prompt engineering come disciplina** ⊳ 0.1 — zero-shot vs few-shot, chain-of-thought,
@@ -266,7 +266,7 @@ sistema è già live e qualcosa va storto.*
 - **Dopo Parte 3:** aggiungi valutazione (golden dataset + LLM-as-judge), prompt versionati e
   tracciamento costi.
 - **Dopo Parte 5:** un sistema agentico con tool reali, guardrail, observability — e una
-  valutazione della *traiettoria*, non solo degli output (3.4).
+  valutazione della *traiettoria*, non solo degli output (3.5).
 - **Capstone:** il sistema completo della Parte 7.
 
 ---

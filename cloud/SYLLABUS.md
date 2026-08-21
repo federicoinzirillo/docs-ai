@@ -137,7 +137,7 @@ I progetti non sono opzionali — nel cloud ancora più che altrove, perché è 
 - **4.1 IaC: infrastruttura come codice** ⊳ 2.3 — perché non si clicca più nelle console:
   riproducibilità, versioning, revisione. **Terraform** come standard (multi-cloud). Le
   alternative consapevoli del 2026: **Pulumi** (IaC in linguaggi general-purpose), **OpenTofu**
-  (fork OSS dopo il cambio di licenza Terraform 2023), **AWS CDK** (TypeScript/Python che compila
+  (fork OSS nato dal cambio di licenza Terraform del 2023, dal 2026 divergente anche sul piano tecnico), **AWS CDK** (TypeScript/Python che compila
   a CloudFormation). Terraform resta standard, ma sapere quando le altre vincono è parte del lavoro.
 - **4.2 Policy-as-code e governance dell'infra** ⊳ 4.1 — il giorno-2 dell'IaC. Le regole
   organizzative ("nessun bucket S3 pubblico", "tutti i volumi cifrati") espresse come codice

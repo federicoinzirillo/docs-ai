@@ -42,7 +42,7 @@ Una pipeline così resta accettabile per casi *non* real-time: dettatura, trascr
 
 Il salto del 2024-25 è stato il rilascio di **modelli speech-to-speech nativi** — modelli multimodali che prendono audio in input e producono audio in output, senza passare dal testo intermedio. I nomi che senti nominare:
 
-- **OpenAI Realtime API** (basata su GPT-4o e successivi). Streaming WebSocket bidirezionale: tu mandi chunk di audio, il modello manda chunk di audio.
+- **OpenAI Realtime API**. Streaming WebSocket bidirezionale: tu mandi chunk di audio, il modello manda chunk di audio.
 - **Gemini Live** (Google). Stessa filosofia, stessa interfaccia bidirezionale.
 - **Modelli open di Kyutai (Moshi)** e altri laboratori. Architetture più sperimentali ma indicano la direzione.
 

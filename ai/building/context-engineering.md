@@ -20,7 +20,7 @@ Context engineering è la risposta a questa domanda. Non è una tecnica sola: è
 
 ## Context window grandi: strumento potente, non soluzione magica
 
-I modelli moderni hanno context window enormi — 128k, 200k, anche 1 milione di token. Sembra che risolvano tutto: basta buttare dentro i documenti e via. In pratica, questo approccio ha due problemi seri.
+I modelli moderni hanno context window enormi: nel 2026 **il milione di token è diventato la norma sui modelli di punta**, non più l'eccezione di cui si scrivevano i comunicati stampa. Sembra che risolva tutto: basta buttare dentro i documenti e via. In pratica, questo approccio ha due problemi seri — e sono *peggiorati* man mano che la finestra cresceva, non migliorati.
 
 **Il costo.** I provider addebitano a token: ogni token in input ha un prezzo. Una context window da 200k token piena a ogni chiamata può costare decine di volte più di una richiesta ottimizzata. Se il sistema riceve centinaia di richieste al secondo, la differenza è la sostenibilità economica del prodotto.
 

@@ -22,7 +22,7 @@ Prima di ottimizzare, capire cosa stai misurando. Per le API managed il costo è
 
 Tre fattori moltiplicano il costo di token in modo silenzioso:
 
-**1. Il system prompt ripetuto.** Se ogni richiesta ha un system prompt di 500 token, e fai 1M di richieste al giorno, stai pagando 500M token di input solo per il prompt di sistema — indipendentemente dal contenuto dell'utente. Su Claude 3.5 Sonnet: 500M × $3/1M = **$1.500/mese solo di system prompt**.
+**1. Il system prompt ripetuto.** Se ogni richiesta ha un system prompt di 500 token, e fai 1M di richieste al giorno, stai pagando 500M token di input solo per il prompt di sistema — indipendentemente dal contenuto dell'utente. Su un modello di fascia media (~$3 per 1M token di input): 500M × $3/1M = **$1.500/mese solo di system prompt**.
 
 **2. Il contesto che cresce.** In una chat multi-turno, ogni messaggio porta con sé tutto lo storico. Al turno 10, stai mandando 9 turni precedenti + system prompt + messaggio attuale. Il costo per turno cresce linearmente con la lunghezza della conversazione.
 
@@ -66,16 +66,22 @@ Il trade-off è latenza: non va bene per applicazioni interattive.
 
 ## Scelta del modello giusto
 
-Non ogni task richiede il modello più potente. Usare Claude 3.5 Sonnet per classificare il sentiment di una recensione è come usare un martello pneumatico per piantare un chiodo.
+Non ogni task richiede il modello più potente. Usare un modello di punta per classificare il sentiment di una recensione è come usare un martello pneumatico per piantare un chiodo.
 
-La scala pratica (maggio 2026):
+La scala pratica. <span class="badge-stato rischio">A rischio</span> I nomi dei modelli cambiano ogni
+poche settimane e i listini con loro: quello che dura è la **struttura a fasce**, non la riga
+specifica. Ragiona per fascia, poi vai a leggere il listino del giorno.
 
-| Task | Modello appropriato | Costo indicativo |
+| Task | Fascia appropriata | Ordine di grandezza (input-output) |
 |---|---|---|
-| Classificazione, routing, estrazione semplice | Modelli piccoli (Haiku, Flash, Llama 3 8B) | $0.25-0.80/1M token |
-| Ragionamento medio, RAG, summarization | Modelli medi (Sonnet, GPT-4o-mini, Llama 3 70B) | $3-15/1M token |
-| Ragionamento complesso, coding avanzato | Modelli grandi (Sonnet Max, GPT-4o, Claude Opus) | $15-75/1M token |
-| Matematica, logica formale, ricerca | Reasoning models (o1, R2, DeepSeek R1) | $15-60/1M token |
+| Classificazione, routing, estrazione semplice | Fascia piccola (Haiku, Flash, i tier economici delle famiglie grandi, open-weight 8B) | $0.20-5/1M token |
+| Ragionamento medio, RAG, summarization | Fascia media (Sonnet, i tier intermedi, open-weight 70B+) | $2-15/1M token |
+| Ragionamento complesso, coding avanzato, agenti a orizzonte lungo | Fascia di punta (Opus, i tier flagship, Gemini Pro) | $5-30/1M token |
+
+Una riga che c'era fino a poco fa e oggi non ha più senso: *"reasoning models"* come categoria
+di prezzo a sé. Dal 2026 il ragionamento esteso è **attivo di default sui flagship** e si regola
+con un budget di pensiero, non scegliendo un modello diverso. Il costo del ragionamento non è più
+una voce di listino separata: è il numero di token che lasci bruciare al modello prima che parli.
 
 Il pattern **cascading**: usa il modello piccolo per default, chiama il grande solo se il piccolo non è sicuro della risposta (bassa confidence, risposta ambigua). Riduce il costo medio del 60-80% mantenendo la qualità sui casi difficili.
 

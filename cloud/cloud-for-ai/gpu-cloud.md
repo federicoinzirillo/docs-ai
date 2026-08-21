@@ -34,10 +34,26 @@ AWS offre GPU tramite le istanze **EC2 con acceleratori**. Le famiglie principal
 | `g5.xlarge` | NVIDIA A10G (1 GPU) | 24 GB | Inferenza LLM fino a 13B, image generation | ~$1.006/ora |
 | `g5.12xlarge` | NVIDIA A10G (4 GPU) | 96 GB | Modelli grandi, batch inference | ~$5.672/ora |
 | `p3.2xlarge` | NVIDIA V100 (1 GPU) | 16 GB | Training, modelli legacy | ~$3.06/ora |
-| `p4d.24xlarge` | NVIDIA A100 (8 GPU) | 320 GB | Training di grandi modelli | ~$32.77/ora |
-| `p5.48xlarge` | NVIDIA H100 (8 GPU) | 640 GB | Training state-of-the-art | ~$98.32/ora |
+| `p4d.24xlarge` | NVIDIA A100 (8 GPU) | 320 GB | Training di grandi modelli (generazione precedente) | ~$32.77/ora |
+| `p5.48xlarge` | NVIDIA H100 (8 GPU) | 640 GB | Training e inferenza pesante | ~$98.32/ora |
+| `p6-b200.48xlarge` | NVIDIA B200 (8 GPU) | 1440 GB | Training e inferenza state-of-the-art | ~$114/ora |
 | `inf2.xlarge` | AWS Inferentia2 | 32 GB | Inferenza ottimizzata, costo basso | ~$0.758/ora |
 | `trn1.2xlarge` | AWS Trainium | 32 GB | Training ottimizzato AWS | ~$1.343/ora |
+
+<span class="badge-stato rischio">A rischio</span> Prezzi indicativi `us-east-1`, on-demand. Sono
+la voce che invecchia più in fretta di tutta la guida: verifica sulla pagina pricing di AWS prima
+di fare un preventivo. Nota anche che i **Capacity Blocks** (la prenotazione di GPU per una
+finestra di tempo, il modo normale di ottenere hardware scarso) sono una tariffa *diversa* da
+quella on-demand qui sopra, e sono aumentati di circa il 20% da luglio 2026.
+
+**Come leggere la generazione dell'hardware.** La famiglia `p` segue le generazioni NVIDIA:
+`p4d` = A100 (Ampere), `p5` = H100 (Hopper), `p6` = B200 e B300 (Blackwell e Blackwell Ultra).
+Ogni salto porta più VRAM e più banda di memoria — che è ciò che conta davvero per l'inferenza,
+più dei TFLOPS. Il punto pratico: **la generazione più nuova non è automaticamente la scelta
+giusta**. È più cara all'ora e spesso più difficile da ottenere; se il tuo modello entra in una
+`g5` e ti basta il throughput, la B200 è solo un modo elegante di bruciare budget. La generazione
+nuova serve quando la VRAM è il vincolo, o quando il costo *per token servito* — non all'ora —
+scende abbastanza da giustificarla.
 
 Le istanze **Inferentia** e **Trainium** sono chip proprietari AWS. Inferentia2 per inferenza ha un costo per token spesso 30-50% più basso delle GPU NVIDIA equivalenti — ma richiede compilazione del modello con il loro SDK (Neuron). Vale il costo di migrazione se l'uso è intensivo.
 
